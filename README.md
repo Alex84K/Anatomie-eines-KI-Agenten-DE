@@ -18,11 +18,13 @@ Zielgruppe: Senior Backend- und AI/ML-Engineers, Software-Architekten, Tech Lead
 | :--- | :--- | :--- |
 | 1 | [Anatomie eines KI-Agenten: Pipeline, Loop, Tools, Fallstricke](textbook/01-anatomy-of-an-ai-agent.md) · [Code](code/ch01/) | ✅ fertig, abgeglichen mit Video #1 |
 | 2 | [Architektur von Intelligenz und Gedächtnis: Routing, Wissen, Speicher, Kontextbudget](textbook/02-intelligence-and-memory.md) · [Code](code/ch02/) | ✅ fertig, nach Zusammenfassung von Video #2 |
-| 3 | Ökonomie und Auswahl von LLMs in der Produktion | ⏳ Zusammenfassung im Leitfaden |
-| 4 | Harness Engineering: Entwurf der Ausführungsumgebung | ⏳ Zusammenfassung im Leitfaden |
-| 5 | Multi-Agenten-Systeme und Entwurfsmuster | ⏳ Zusammenfassung im Leitfaden |
-| 6 | Langzeitgedächtnis und Wissensmanagement | ⏳ Zusammenfassung im Leitfaden |
-| 7 | Produktion: Sicherheit, Ausfallsicherheit, Observability | ⏳ Zusammenfassung im Leitfaden |
+| 3 | [Produktion: Sicherheit, Ausfallsicherheit, Observability](textbook/03-production.md) · [Code](code/ch03/) | ✅ fertig, nach Zusammenfassung von Video #3, Fakten anhand von Primärquellen geprüft |
+| 4 | Ökonomie und Auswahl von LLMs in der Produktion | ⏳ Zusammenfassung im Leitfaden (Modul 3) |
+| 5 | Harness Engineering: Entwurf der Ausführungsumgebung | ⏳ Zusammenfassung im Leitfaden (Modul 4) |
+| 6 | Multi-Agenten-Systeme und Entwurfsmuster | ⏳ Zusammenfassung im Leitfaden (Modul 5) |
+| 7 | Langzeitgedächtnis und Wissensmanagement | ⏳ Zusammenfassung im Leitfaden (Modul 6) |
+
+Die Kapitel 1–3 folgen den Videos #1–3 der Reihe; Modul 7 des Leitfadens ist in Kapitel 3 ausgearbeitet, daher sind die Kapitelnummern 4–7 um eins höher als die Modulnummern.
 
 ## Durchgängiges Beispiel: Barista Agent
 
@@ -35,6 +37,7 @@ Erfordert Python 3.10+, keine externen Abhängigkeiten nötig.
 ```bash
 cd code/ch01 && python3 -m unittest test_ch01.py -v
 cd ../ch02 && python3 -m unittest test_ch02.py -v
+cd ../ch03 && python3 -m unittest test_ch03.py -v
 ```
 
 Das Modell wird über ein simples Protokoll (`LLM` in `agent_loop.py`) angebunden: Ein Adapter für die API eines beliebigen Anbieters ist lediglich eine Funktion. Die Tests laufen gegen ein Mock-Modell ohne Netzwerk und ohne API-Keys.
@@ -68,5 +71,6 @@ GitHub Actions ([`.github/workflows/code-links.yml`](.github/workflows/code-link
 
 - D. Beresnitski, [Anatomy of an AI Agent for Seniors: Pipeline, Cycle, Tools, Traps](https://www.youtube.com/watch?v=rN4_Y67Tr8I) (Video #1)
 - D. Beresnitski, [Дорогая модель ≠ умный агент. Анатомия мозга AI-агента](https://youtu.be/vjMxeQ3aIGM) (Video #2)
+- D. Beresnitski, [Что превращает AI-агента в продакшен-систему](https://youtu.be/DCR1ivqOlYA) (Video #3)
 - Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 - Vollständige Quellenverzeichnisse am Ende jedes Kapitels und im Leitfaden.

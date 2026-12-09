@@ -21,3 +21,6 @@ jobs:
       - name: Tests Kapitel 2
         working-directory: code/ch02
         run: python3 -m unittest -v
+      - name: Tests Kapitel 3
+        working-directory: code/ch03
+        run: python3 -m unittest -v

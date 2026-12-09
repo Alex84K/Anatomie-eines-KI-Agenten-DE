@@ -46,7 +46,7 @@ Gartner-Prognose (Juni 2025): **Mehr als 40% der agentischen KI-Projekte werden 
 
 > **Hauptthese des Kapitels:** Das Problem liegt nicht im Modell — moderne LLMs sind hochgradig leistungsfähig. Das Problem liegt im Engineering drumherum. Erfolgreiche Systeme entstehen nicht durch «magische» Frameworks, sondern durch einfache, komponierbare Entwurfsmuster und strikten, deterministischen Code. [1]
 
-Diese Engineering-Schicht um das Modell — Pipeline, Barrieren, Tools, Prüfungen, Observability — bezeichnen wir fortan als **Harness (Ausführungsumgebung/Objekt обвязка)**. Kapitel 1 etabliert das Grundgerüst; Kapitel 4 vertieft die Details.
+Diese Engineering-Schicht um das Modell — Pipeline, Barrieren, Tools, Prüfungen, Observability — bezeichnen wir fortan als **Harness (Ausführungsumgebung)**. Kapitel 1 etabliert das Grundgerüst; Kapitel 5 vertieft die Details.
 
 ---
 
@@ -71,7 +71,7 @@ Hierbei handelt es sich nicht um eine Schwarz-Weiß-Entscheidung, sondern um ein
 
 Die Stufen 1–5 sind Workflows (der Code steuert die Sequenz). Die Stufen 6–7 sind Agenten (das Modell wählt die Sequenz).
 
-> **Abgleich mit der Quelle:** Die Leiter ist das didaktische Schema des Videos. Bei Anthropic [1] werden die Stufen 2–5 als Workflow-Muster beschrieben, ergänzt um **Evaluator–Optimizer**: Ein Modell generiert, ein zweites prüft und gibt Feedback, die Schleife wiederholt sich bis zur Zielqualität (z. B. Prüfung der Bestellung gegen Budget und Menü). Dieser Ansatz wird in Kapitel 5 vertieft.
+> **Abgleich mit der Quelle:** Die Leiter ist das didaktische Schema des Videos. Bei Anthropic [1] werden die Stufen 2–5 als Workflow-Muster beschrieben, ergänzt um **Evaluator–Optimizer**: Ein Modell generiert, ein zweites prüft und gibt Feedback, die Schleife wiederholt sich bis zur Zielqualität (z. B. Prüfung der Bestellung gegen Budget und Menü). Dieser Ansatz wird in Kapitel 6 vertieft.
 
 > **Regel:** Erhöhen Sie die Autonomie nur dann, wenn ein deterministischer Workflow der Aufgabenvarianz nicht mehr gewachsen ist. Die überwiegende Mehrheit produktiver Systeme arbeitet auf den Stufen 2–4.
 
@@ -83,7 +83,7 @@ Die Stufen 1–5 sind Workflows (der Code steuert die Sequenz). Die Stufen 6–7
 4. Gibt es voneinander unabhängige Teilaufgaben und zählt jede Millisekunde? → Stufe 4.
 5. Sind die Teilaufgaben dynamisch, aber klar zerlegbar? → Stufe 5.
 6. Ist der Pfad zum Ziel unbekannt und hängt von Zwischenergebnissen ab? → Stufe 6.
-7. Werden unterschiedliche Rollen mit separatem Kontext benötigt und ist ein Einzelagent überlastet? → Stufe 7 (Details in Kapitel 5).
+7. Werden unterschiedliche Rollen mit separatem Kontext benötigt und ist ein Einzelagent überlastet? → Stufe 7 (Details in Kapitel 6).
 
 ---
 
@@ -157,10 +157,10 @@ Antwort
 | 1 | Validation | Leere Strings, Binärzeichen, Maximallänge, Sprache | Kostenlos. Filtert laut Video ca. 5% des Müll-Traffics | [`Validate`](../code/ch01/pipeline.py#L53-L66 "code:Validate") |
 | 2 | Input Security | Prüfung auf direkte Prompt Injections | Vor teuren RAG- und Modellaufrufen | [`InputSecurity`](../code/ch01/pipeline.py#L82-L87 "code:InputSecurity") |
 | 3 | Context Enrichment | Anreicherung um externe Daten | Modell weiß nicht, wer anfragt oder welcher Tag ist | [`Enrich`](../code/ch01/pipeline.py#L92-L98 "code:Enrich") |
-| 4 | Memory & Retrieval | Benutzerhistorie + RAG über FAQ und Dokumente | Details in Kapitel 2 und 6 | [`Retrieve`](../code/ch01/pipeline.py#L101-L108 "code:Retrieve") |
+| 4 | Memory & Retrieval | Benutzerhistorie + RAG über FAQ und Dokumente | Details in Kapitel 2 und 7 | [`Retrieve`](../code/ch01/pipeline.py#L101-L108 "code:Retrieve") |
 | 5 | Content Filtering | Bereinigung gefundener Daten: Leaks, **Injections in Dokumenten** | Gefundene Texte sind nicht vertrauenswürdige Eingaben | [`ContentFilter`](../code/ch01/pipeline.py#L113-L119 "code:ContentFilter") |
 | 6 | Context Assembly | System-Prompt + RAG + Memory + Verlauf im Token-Budget | Strategien: Greedy, Compaction, Summary | [`Assemble`](../code/ch01/pipeline.py#L124-L154 "code:Assemble") |
-| 7 | Routing & Mode | Modell- und Reasoning-Auswahl | Details in Kapitel 3 | [`Route`](../code/ch01/pipeline.py#L159-L167 "code:Route") |
+| 7 | Routing & Mode | Modell- und Reasoning-Auswahl | Details in Kapitel 2 und 4 | [`Route`](../code/ch01/pipeline.py#L159-L167 "code:Route") |
 | 8 | Generation | LLM-Call oder Agent Loop | Die einzige teure Komponente | [`Generate`](../code/ch01/pipeline.py#L172-L178 "code:Generate") |
 | 9 | Output Security | Erkennung von PII und System-Prompt-Leaks (Canary) | Modell-Outputs sind ebenfalls unvertrauenswürdig | [`OutputSecurity`](../code/ch01/pipeline.py#L186-L196 "code:OutputSecurity") |
 | 10 | Formatting & Validation | JSON-Validierung gegen Schema | Ungültiges JSON zerstört Client-Applikationen | [`ValidateOutput`](../code/ch01/pipeline.py#L201-L214 "code:ValidateOutput") |
@@ -286,7 +286,7 @@ Wächst die Anzahl der verfügbaren Werkzeuge (im Video wird der Bereich von 20�
 
 - Beschränkung auf das minimal notwendige Set pro Agent.
 - Zusammenfassung verwandter Tools über Parametrisierung.
-- Bei umfangreichen Tool-Sets: Routing (Stufe 3) oder Aufteilung auf Sub-Agenten (Kapitel 5).
+- Bei umfangreichen Tool-Sets: Routing (Stufe 3) oder Aufteilung auf Sub-Agenten (Kapitel 6).
 
 ### Tool-Definitionen
 
@@ -351,7 +351,7 @@ Folgende Daten müssen lückenlos getrackt werden:
 - **KV Cache Hit Rate:** Anteil der aus dem Cache bedienten Eingabetoken.
 - Gesamtkosten pro Geschäftsaufgabe.
 
-Im Code schreibt [`run_pipeline`](../code/ch01/pipeline.py#L219-L230 "code:run_pipeline") Messdaten in `ctx.trace`, während [`run_agent`](../code/ch01/agent_loop.py#L112-L191 "code:run_agent") den `trace`-Callback nutzt. In Produktivumgebungen wird dies an OpenTelemetry oder spezialisierte LLM-Tracing-Plattformen angebunden (Kapitel 7).
+Im Code schreibt [`run_pipeline`](../code/ch01/pipeline.py#L219-L230 "code:run_pipeline") Messdaten in `ctx.trace`, während [`run_agent`](../code/ch01/agent_loop.py#L112-L191 "code:run_agent") den `trace`-Callback nutzt. In Produktivumgebungen wird dies an OpenTelemetry oder spezialisierte LLM-Tracing-Plattformen angebunden (Kapitel 3).
 
 ---
 

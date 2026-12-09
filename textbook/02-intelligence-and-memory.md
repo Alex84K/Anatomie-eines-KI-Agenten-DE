@@ -18,7 +18,7 @@ Nach diesem Kapitel können Sie:
 
 ## Bezug zu Kapitel 1
 
-In Kapitel 1 haben wir das Grundgerüst des Harness aufgebaut: Pipeline, abgesicherter Agent Loop, Werkzeuge. Drei Pipelinestufen blieben dort funktionale Platzhalter: **Gedächtnis & Retrieval** (Stufe 4), **Kontextassemblierung & Budget** (Stufe 6) sowie **Routing & Modus** (Stufe 7). Dieses Kapitel füllt sie mit Leben. Die übergeordnete Ökonomie (API vs. Self-Hosting, TCO) folgt in Kapitel 3; persistentes Langzeitwissen in großem Maßstab in Kapitel 6.
+In Kapitel 1 haben wir das Grundgerüst des Harness aufgebaut: Pipeline, abgesicherter Agent Loop, Werkzeuge. Drei Pipelinestufen blieben dort funktionale Platzhalter: **Gedächtnis & Retrieval** (Stufe 4), **Kontextassemblierung & Budget** (Stufe 6) sowie **Routing & Modus** (Stufe 7). Dieses Kapitel füllt sie mit Leben. Die übergeordnete Ökonomie (API vs. Self-Hosting, TCO) folgt in Kapitel 4; persistentes Langzeitwissen in großem Maßstab in Kapitel 7; Sicherheit, Ausfallsicherheit und Observability in Kapitel 3.
 
 ## Durchgängiges Beispiel: Barista Agent v0.2
 

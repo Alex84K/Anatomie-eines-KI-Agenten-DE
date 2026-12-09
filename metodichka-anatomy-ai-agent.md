@@ -3,7 +3,7 @@
 > **Autorenkurs / Systemanalyse**: Dmitri Beresnitski  
 > **Format**: Vollständiges Praxishandbuch zu Architektur, Speicher, Ökonomie, Harness Engineering, Multi-Agenten-Systemen und Produktivbetrieb.  
 > **Zielgruppe**: Senior Backend Engineers, AI/ML Engineers, Solutions Architects, Tech Leads.  
-> **Status**: Kompakte Kurszusammenfassung. Ausführliche Lehrbuchkapitel mit Code und Übungen befinden sich im Ordner [`textbook/`](textbook/). Modul 1 ist mit dem Transkript von Video #1 abgeglichen, Modul 2 mit dem Skript von Video #2; die Module 3–7 erwarten den Abgleich mit den Videos.
+> **Status**: Kompakte Kurszusammenfassung. Ausführliche Lehrbuchkapitel mit Code und Übungen befinden sich im Ordner [`textbook/`](textbook/). Modul 1 ist mit dem Transkript von Video #1 abgeglichen, Modul 2 mit dem Skript von Video #2, Modul 7 ist in Kapitel 3 nach Video #3 ausgearbeitet; die Module 3–6 erwarten den Abgleich mit Quellen. Zuordnung zu den Lehrbuchkapiteln: Modul 1 → Kapitel 1, Modul 2 → Kapitel 2, Modul 7 → Kapitel 3, Module 3–6 → Kapitel 4–7.
 
 ---
 
@@ -433,6 +433,8 @@ Gefahr entsteht beim gleichzeitigen Zusammentreffen von 3 Bedingungen:
 
 ## Modul 7. Produktivbetrieb: Sicherheit, Resilienz und Observability
 
+> Ausführlich, mit Code und Faktenprüfung, in [Kapitel 3](textbook/03-production.md).
+
 ### 7.1. Mehrschichtige Sicherheit (Defense-in-Depth) und übermäßige Autonomie
 Angriffe auf KI-Agenten gehen weit über klassische Web-Schwachstellen hinaus:
 
@@ -512,7 +514,7 @@ Vor dem Release eines KI-Agenten in die Produktion muss folgende Checkliste erf�
 
 ## Quellen
 
-1. D. Beresnitski. Videoreihe «System Design eines KI-Agenten von innen». Teil 1: [Anatomy of an AI Agent for Seniors: Pipeline, Cycle, Tools, Traps](https://www.youtube.com/watch?v=rN4_Y67Tr8I) (2026).
+1. D. Beresnitski. Videoreihe «System Design eines KI-Agenten von innen». Teil 1: [Anatomy of an AI Agent for Seniors: Pipeline, Cycle, Tools, Traps](https://www.youtube.com/watch?v=rN4_Y67Tr8I) (2026). Teil 3: [Что превращает AI-агента в продакшен-систему](https://youtu.be/DCR1ivqOlYA) (2026).
 2. Anthropic. [Building effective agents](https://www.anthropic.com/research/building-effective-agents) (2024).
 3. Anthropic. [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (2025).
 4. A. Grigorev. [How I Dropped Our Production Database and Now Pay 10% More for AWS](https://alexeyondata.substack.com/p/how-i-dropped-our-production-database) (2026).
